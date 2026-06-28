@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Handwritten Hierarchy RAG</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #080b14; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; height: 100vh; overflow: hidden; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+  .glass { background: rgba(15,23,42,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(99,102,241,0.12); }
+  .glow-btn { background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 0 20px rgba(99,102,241,0.4); transition: all .2s; }
+  .glow-btn:hover { box-shadow: 0 0 30px rgba(99,102,241,0.65); transform: translateY(-1px); }
+  .glow-btn:active { transform: translateY(0); }
+  .glow-btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; transform: none; }
+
+  /* drop zone */
+  .dropzone { border: 2px dashed #334155; border-radius: 16px; transition: all .2s; cursor: pointer; }
+  .dropzone:hover, .dropzone.drag { border-color: #6366f1; background: rgba(99,102,241,.07); }
+  .dropzone.has-file { border-color: #10b981; background: rgba(16,185,129,.06); }
+
+  /* chat bubbles */
+  .bubble-user { background: linear-gradient(135deg, #6366f1, #7c3aed); border-radius: 18px 18px 4px 18px; }
+  .bubble-ai   { background: rgba(15,23,42,.8); border: 1px solid rgba(99,102,241,.2); border-radius: 18px 18px 18px 4px; }
+
+  /* markdown */
+  .md h1,.md h2,.md h3 { color: #f1f5f9; font-weight: 600; margin: .6em 0 .3em; }
+  .md h1 { font-size: 1.1em; }
+  .md h2 { font-size: 1em; }
+  .md h3 { font-size: .95em; }
+  .md p  { color: #cbd5e1; line-height: 1.65; margin: .4em 0; }
+  .md ul,.md ol { color: #cbd5e1; padding-left: 1.4em; margin: .4em 0; }
+  .md li { margin: .2em 0; }
+  .md code { background: #1e293b; color: #a5b4fc; padding: 1px 5px; border-radius: 4px; font-size: .85em; }
+  .md pre  { background: #0f172a; padding: 12px; border-radius: 10px; overflow-x: auto; }
+  .md pre code { background: none; color: #94a3b8; }
+  .md table { width: 100%; border-collapse: collapse; font-size: .85em; margin: .5em 0; }
+  .md th { background: #1e293b; color: #e2e8f0; padding: 6px 10px; text-align: left; border: 1px solid #334155; }
+  .md td { padding: 5px 10px; border: 1px solid #1e293b; color: #94a3b8; }
+  .md blockquote { border-left: 3px solid #6366f1; padding-left: 10px; color: #94a3b8; font-style: italic; }
+
+  /* source cards */
+  .source-l1 { border-left: 2px solid #6366f1; }
+  .source-l2 { border-left: 2px solid #10b981; }
+  .source-l3 { border-left: 2px solid #f59e0b; }
+
+  /* tree */
+  .tree-item { display: flex; align-items: center; gap: 5px; padding: 2px 0; cursor: pointer; font-size: .72rem; transition: color .15s; }
+  .tree-item:hover { color: #e2e8f0; }
+  .tree-l1 { color: #818cf8; }
+  .tree-l2 { color: #34d399; }
+  .tree-l3 { color: #fbbf24; }
+
+  /* suggestion chips */
+  .chip { background: rgba(99,102,241,.08); border: 1px solid rgba(99,102,241,.2); border-radius: 12px; padding: 8px 14px; font-size: .78rem; color: #94a3b8; cursor: pointer; transition: all .2s; text-align: left; }
+  .chip:hover { border-color: #6366f1; color: #e2e8f0; background: rgba(99,102,241,.15); }
+
+  /* dots */
+  @keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)} }
+  .dot { width:6px; height:6px; background:#6366f1; border-radius:50%; animation: bounce 1.2s infinite; display:inline-block; }
+
+  /* pulse */
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .pulse { animation: pulse 2s infinite; }
+
+  /* fade-in */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  .fade-up { animation: fadeUp .3s ease forwards; }
+
+  /* tab active */
+  .tab-active { background: #6366f1; color: #fff; }
+  .tab-inactive { color: #64748b; }
+  .tab-inactive:hover { color: #cbd5e1; }
+
+  /* status badge */
+  .badge-on  { background: rgba(16,185,129,.15); color: #34d399; border: 1px solid rgba(16,185,129,.3); }
+  .badge-off { background: rgba(100,116,139,.1);  color: #64748b;  border: 1px solid rgba(100,116,139,.2); }
+</style>
+</head>
+
+<body>
+<div style="display:flex;flex-direction:column;height:100vh;">
+
+  <!-- ── HEADER ── -->
+  <header class="glass" style="padding:12px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-top:none;border-left:none;border-right:none;border-radius:0;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px rgba(99,102,241,.5)">✍️</div>
+      <div>
+        <div style="font-weight:600;font-size:.95rem;color:#f1f5f9;">Handwritten Hierarchy RAG</div>
+        <div style="font-size:.7rem;color:#475569;">Proxy-Pointer · Structure-aware retrieval · Groq LLM</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div id="status-badge" class="badge-off" style="font-size:.7rem;padding:4px 10px;border-radius:99px;display:flex;align-items:center;gap:5px;">
+        <span id="status-dot" style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
+        <span id="status-text">No document loaded</span>
+      </div>
+      <button id="reset-btn" onclick="resetIndex()" style="display:none;font-size:.72rem;color:#64748b;padding:5px 12px;border-radius:8px;border:1px solid #1e293b;background:transparent;cursor:pointer;transition:all .2s;" onmouseover="this.style.color='#f87171';this.style.borderColor='rgba(248,113,113,.3)'" onmouseout="this.style.color='#64748b';this.style.borderColor='#1e293b'">
+        ✕ Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <div style="display:flex;flex:1;overflow:hidden;">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="glass" style="width:320px;min-width:320px;display:flex;flex-direction:column;overflow-y:auto;border-top:none;border-bottom:none;border-left:none;border-radius:0;padding:20px 16px;gap:16px;">
+
+      <div style="font-size:.65rem;font-weight:600;color:#475569;letter-spacing:.1em;text-transform:uppercase;">Document Ingestion</div>
+
+      <!-- Tabs -->
+      <div style="display:flex;gap:4px;background:#0f172a;border-radius:10px;padding:4px;">
+        <button onclick="setTab('upload')" id="tab-upload" class="tab-active" style="flex:1;padding:6px;font-size:.75rem;border-radius:7px;border:none;cursor:pointer;font-weight:500;transition:all .2s;">Upload File</button>
+        <button onclick="setTab('markdown')" id="tab-markdown" class="tab-inactive" style="flex:1;padding:6px;font-size:.75rem;border-radius:7px;border:none;cursor:pointer;font-weight:500;background:transparent;transition:all .2s;">Paste Markdown</button>
+      </div>
+
+      <!-- Upload tab -->
+      <div id="panel-upload">
+        <div id="dropzone" class="dropzone" style="padding:28px 16px;text-align:center;" onclick="document.getElementById('file-input').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+          <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.webp,.pdf" style="display:none" onchange="onFileSelect(event)" />
+          <div id="dz-idle">
+            <div style="font-size:28px;margin-bottom:8px;opacity:.4;">📄</div>
+            <div style="font-size:.8rem;color:#64748b;">Drop image or PDF here</div>
+            <div style="font-size:.7rem;color:#334155;margin-top:4px;">JPG · PNG · WEBP · PDF</div>
+          </div>
+          <div id="dz-file" style="display:none;">
+            <div style="font-size:24px;margin-bottom:6px;">✅</div>
+            <div id="dz-name" style="font-size:.82rem;color:#34d399;font-weight:500;word-break:break-all;"></div>
+            <div id="dz-size" style="font-size:.7rem;color:#64748b;margin-top:3px;"></div>
+          </div>
+        </div>
+
+        <!-- Engine selector (PDF only) -->
+        <div id="engine-panel" style="display:none;margin-top:12px;display:none;flex-direction:column;gap:6px;">
+          <div style="font-size:.7rem;color:#64748b;font-weight:500;">Processing engine</div>
+          <label id="lbl-llama" style="display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:10px;border:1px solid #6366f1;background:rgba(99,102,241,.08);cursor:pointer;">
+            <input type="radio" name="engine" value="llamaparse" checked style="margin-top:2px;accent-color:#6366f1;" />
+            <div><div style="font-size:.78rem;color:#e2e8f0;font-weight:500;">LlamaParse</div><div style="font-size:.68rem;color:#475569;">Best for tables, diagrams, formulas</div></div>
+          </label>
+          <label id="lbl-gpt" style="display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:10px;border:1px solid #1e293b;cursor:pointer;">
+            <input type="radio" name="engine" value="gpt4o" style="margin-top:2px;accent-color:#6366f1;" />
+            <div><div style="font-size:.78rem;color:#e2e8f0;font-weight:500;">GPT-4o Vision</div><div style="font-size:.68rem;color:#475569;">Best for pure handwriting</div></div>
+          </label>
+        </div>
+
+        <button id="process-btn" class="glow-btn" onclick="processFile()" disabled style="width:100%;margin-top:12px;padding:11px;border-radius:12px;border:none;color:#fff;font-size:.82rem;font-weight:600;cursor:pointer;">
+          Process Document
+        </button>
+      </div>
+
+      <!-- Markdown tab -->
+      <div id="panel-markdown" style="display:none;flex-direction:column;gap:10px;">
+        <input id="md-name" type="text" placeholder="Document name" value="document" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:8px 12px;color:#e2e8f0;font-size:.8rem;outline:none;transition:border .2s;" onfocus="this.style.borderColor='#6366f1'" onblur="this.style.borderColor='#1e293b'" />
+        <textarea id="md-text" placeholder="# Heading&#10;## 1.1 Sub-heading&#10;Body text…" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px 12px;color:#e2e8f0;font-size:.75rem;font-family:monospace;outline:none;resize:none;height:160px;transition:border .2s;" onfocus="this.style.borderColor='#6366f1'" onblur="this.style.borderColor='#1e293b'"></textarea>
+        <button class="glow-btn" onclick="processMarkdown()" style="width:100%;padding:11px;border-radius:12px;border:none;color:#fff;font-size:.82rem;font-weight:600;cursor:pointer;">Ingest Markdown</button>
+      </div>
+
+      <!-- Status message -->
+      <div id="ingest-msg" style="display:none;font-size:.75rem;padding:10px 12px;border-radius:10px;"></div>
+
+      <!-- Progress -->
+      <div id="progress-box" style="display:none;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:.78rem;color:#818cf8;">
+          <span class="dot" style="animation-delay:0ms"></span>
+          <span class="dot" style="animation-delay:150ms"></span>
+          <span class="dot" style="animation-delay:300ms"></span>
+          <span id="progress-text" style="margin-left:4px;">Processing…</span>
+        </div>
+      </div>
+
+      <!-- Tree -->
+      <div id="tree-wrap" style="display:none;flex:1;overflow-y:auto;">
+        <div style="font-size:.65rem;font-weight:600;color:#475569;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Document Structure</div>
+        <div id="tree-root" style="background:#0f172a;border-radius:10px;padding:10px;"></div>
+      </div>
+
+    </aside>
+
+    <!-- CHAT AREA -->
+    <main style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+
+      <!-- Messages -->
+      <div id="messages" style="flex:1;overflow-y:auto;padding:28px 32px;display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Empty state -->
+        <div id="empty-state" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px;">
+          <div style="text-align:center;">
+            <div style="font-size:48px;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(99,102,241,.4))">✍️</div>
+            <div id="empty-title" style="font-size:.95rem;color:#64748b;font-weight:500;">Upload a document to get started</div>
+            <div style="font-size:.75rem;color:#334155;margin-top:6px;">Proxy-Pointer · LlamaParse · Groq Llama 3.3 70B</div>
+          </div>
+          <div id="chips" style="display:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:520px;">
+            <button class="chip" onclick="fillInput(this)">Explain overfitting and its solutions</button>
+            <button class="chip" onclick="fillInput(this)">What is the sigmoid function?</button>
+            <button class="chip" onclick="fillInput(this)">Explain gradient descent step by step</button>
+            <button class="chip" onclick="fillInput(this)">What is regularization and why use it?</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Input bar -->
+      <div style="padding:16px 32px 20px;border-top:1px solid rgba(99,102,241,.1);flex-shrink:0;">
+        <div id="input-wrap" style="display:flex;align-items:flex-end;gap:10px;background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:12px 16px;transition:border .2s;">
+          <textarea id="chat-input" rows="1" placeholder="Ask about the document…  (Enter to send)" disabled
+            style="flex:1;background:transparent;border:none;outline:none;color:#e2e8f0;font-size:.875rem;resize:none;max-height:120px;line-height:1.5;font-family:inherit;"
+            oninput="autoResize(this)" onkeydown="onChatKey(event)"></textarea>
+          <button id="send-btn" class="glow-btn" onclick="sendMessage()" disabled
+            style="width:36px;height:36px;border-radius:12px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div style="text-align:center;font-size:.65rem;color:#1e293b;margin-top:8px;">Handwritten Hierarchy RAG · Proxy-Pointer architecture</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let currentFile = null
+let ingested    = false
+let llamaAvail  = false
+
+// ── Init ───────────────────────────────────────────────────────────────────
+async function init() {
+  try {
+    const d = await fetch('/api/status').then(r => r.json())
+    llamaAvail = d.llamaparse_available
+    if (d.loaded) setIngested(d.sections)
+  } catch(e) {}
+}
+init()
+
+// ── Tabs ───────────────────────────────────────────────────────────────────
+function setTab(t) {
+  document.getElementById('panel-upload').style.display   = t==='upload'   ? 'block' : 'none'
+  document.getElementById('panel-markdown').style.display = t==='markdown' ? 'flex'  : 'none'
+  document.getElementById('tab-upload').className   = t==='upload'   ? 'tab-active'   : 'tab-inactive'
+  document.getElementById('tab-markdown').className = t==='markdown' ? 'tab-active'   : 'tab-inactive'
+  document.getElementById('tab-upload').style.cssText   += ';flex:1;padding:6px;font-size:.75rem;border-radius:7px;border:none;cursor:pointer;font-weight:500;transition:all .2s;'
+  document.getElementById('tab-markdown').style.cssText += ';flex:1;padding:6px;font-size:.75rem;border-radius:7px;border:none;cursor:pointer;font-weight:500;background:transparent;transition:all .2s;'
+}
+
+// ── Dropzone ───────────────────────────────────────────────────────────────
+function onDragOver(e)  { e.preventDefault(); document.getElementById('dropzone').classList.add('drag') }
+function onDragLeave(e) { document.getElementById('dropzone').classList.remove('drag') }
+function onDrop(e) {
+  e.preventDefault()
+  document.getElementById('dropzone').classList.remove('drag')
+  const f = e.dataTransfer.files[0]
+  if (f) setFile(f)
+}
+function onFileSelect(e) { if (e.target.files[0]) setFile(e.target.files[0]) }
+
+function setFile(f) {
+  currentFile = f
+  const isPdf = f.name.toLowerCase().endsWith('.pdf')
+  document.getElementById('dz-idle').style.display = 'none'
+  document.getElementById('dz-file').style.display = 'block'
+  document.getElementById('dz-name').textContent   = f.name
+  document.getElementById('dz-size').textContent   = (f.size/1024).toFixed(1) + ' KB'
+  document.getElementById('dropzone').classList.add('has-file')
+  document.getElementById('process-btn').disabled = false
+
+  const ep = document.getElementById('engine-panel')
+  ep.style.display = (isPdf && llamaAvail) ? 'flex' : 'none'
+}
+
+// ── Process file ───────────────────────────────────────────────────────────
+async function processFile() {
+  if (!currentFile) return
+  const engine = document.querySelector('input[name=engine]:checked')?.value || 'auto'
+  showProgress('Parsing document…')
+  try {
+    const form = new FormData()
+    form.append('file', currentFile)
+    form.append('engine', engine)
+    const res  = await fetch('/api/ingest', { method:'POST', body:form })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.detail || 'Error')
+    hideProgress()
+    showMsg(`✓ ${data.sections} sections · ${data.chunks} chunks${data.pages>1 ? ' · '+data.pages+' pages' : ''}`, true)
+    setIngested(data.sections)
+    if (data.tree) renderTree(data.tree)
+  } catch(e) {
+    hideProgress()
+    showMsg('✗ ' + e.message, false)
+  }
+}
+
+// ── Process markdown ────────────────────────────────────────────────────────
+async function processMarkdown() {
+  const text = document.getElementById('md-text').value.trim()
+  const name = document.getElementById('md-name').value.trim() || 'document'
+  if (!text) return
+  showProgress('Building index…')
+  try {
+    const res  = await fetch('/api/ingest/markdown', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ text, name })
+    })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.detail || 'Error')
+    hideProgress()
+    showMsg(`✓ ${data.sections} sections · ${data.chunks} chunks`, true)
+    setIngested(data.sections)
+    if (data.tree) renderTree(data.tree)
+  } catch(e) {
+    hideProgress()
+    showMsg('✗ ' + e.message, false)
+  }
+}
+
+// ── Reset ──────────────────────────────────────────────────────────────────
+async function resetIndex() {
+  await fetch('/api/reset', { method:'DELETE' })
+  ingested = false
+  document.getElementById('status-badge').className = 'badge-off'
+  document.getElementById('status-text').textContent = 'No document loaded'
+  document.getElementById('reset-btn').style.display = 'none'
+  document.getElementById('chat-input').disabled = true
+  document.getElementById('send-btn').disabled   = true
+  document.getElementById('tree-wrap').style.display = 'none'
+  document.getElementById('empty-title').textContent = 'Upload a document to get started'
+  document.getElementById('chips').style.display = 'none'
+  clearMessages()
+}
+
+// ── Ingested state ─────────────────────────────────────────────────────────
+function setIngested(sections) {
+  ingested = true
+  document.getElementById('status-badge').className = 'badge-on'
+  document.getElementById('status-badge').style.cssText += ';font-size:.7rem;padding:4px 10px;border-radius:99px;display:flex;align-items:center;gap:5px;'
+  document.getElementById('status-dot').style.background = '#34d399'
+  document.getElementById('status-text').textContent = `${sections} sections loaded`
+  document.getElementById('reset-btn').style.display = 'inline-flex'
+  document.getElementById('chat-input').disabled = false
+  document.getElementById('send-btn').disabled   = false
+  document.getElementById('chat-input').placeholder = 'Ask about the document…  (Enter to send)'
+  document.getElementById('empty-title').textContent = 'Ask anything about your document'
+  document.getElementById('chips').style.display = 'grid'
+  document.getElementById('input-wrap').style.borderColor = '#334155'
+}
+
+// ── Status helpers ─────────────────────────────────────────────────────────
+function showProgress(msg) {
+  document.getElementById('progress-box').style.display  = 'flex'
+  document.getElementById('progress-text').textContent   = msg
+  document.getElementById('ingest-msg').style.display    = 'none'
+  document.getElementById('process-btn').disabled        = true
+}
+function hideProgress() {
+  document.getElementById('progress-box').style.display  = 'none'
+  document.getElementById('process-btn').disabled        = false
+}
+function showMsg(msg, ok) {
+  const el = document.getElementById('ingest-msg')
+  el.style.display    = 'block'
+  el.textContent      = msg
+  el.style.background = ok ? 'rgba(16,185,129,.1)' : 'rgba(239,68,68,.1)'
+  el.style.color      = ok ? '#34d399' : '#f87171'
+  el.style.border     = ok ? '1px solid rgba(16,185,129,.3)' : '1px solid rgba(239,68,68,.3)'
+}
+
+// ── Tree ───────────────────────────────────────────────────────────────────
+function renderTree(nodes, container, depth=0) {
+  if (!container) {
+    container = document.getElementById('tree-root')
+    container.innerHTML = ''
+    document.getElementById('tree-wrap').style.display = 'block'
+  }
+  const colors = ['tree-l1','tree-l2','tree-l3','tree-l3']
+  nodes.forEach(node => {
+    const row = document.createElement('div')
+    row.className = 'tree-item ' + (colors[node.level-1]||'tree-l3')
+    row.style.paddingLeft = (depth*12) + 'px'
+    row.innerHTML = `<span style="opacity:.5">${node.children?.length ? '▸' : '·'}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(node.title)}</span>`
+    container.appendChild(row)
+    if (node.children?.length) {
+      const sub = document.createElement('div')
+      sub.style.display = 'none'
+      container.appendChild(sub)
+      row.onclick = () => { sub.style.display = sub.style.display==='none' ? 'block' : 'none'; row.querySelector('span').textContent = sub.style.display==='none' ? '▸' : '▾' }
+      renderTree(node.children, sub, depth+1)
+    }
+  })
+}
+
+// ── Chat ───────────────────────────────────────────────────────────────────
+function fillInput(btn) { document.getElementById('chat-input').value = btn.textContent; document.getElementById('chat-input').focus() }
+function autoResize(el) { el.style.height='auto'; el.style.height = Math.min(el.scrollHeight, 120)+'px' }
+function onChatKey(e)   { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendMessage() } }
+
+async function sendMessage() {
+  const q = document.getElementById('chat-input').value.trim()
+  if (!q || !ingested) return
+  document.getElementById('chat-input').value = ''
+  document.getElementById('chat-input').style.height = 'auto'
+
+  removeEmpty()
+  appendUser(q)
+  const typingEl = appendTyping()
+
+  try {
+    const res  = await fetch('/api/query', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ question: q })
+    })
+    const data = await res.json()
+    typingEl.remove()
+    if (!res.ok) throw new Error(data.detail || 'Error')
+    appendAssistant(data.answer, data.sources)
+  } catch(e) {
+    typingEl.remove()
+    appendAssistant('Error: ' + e.message, [])
+  }
+  scrollBottom()
+}
+
+function removeEmpty() { const e = document.getElementById('empty-state'); if(e) e.remove() }
+function scrollBottom() { const m = document.getElementById('messages'); m.scrollTop = m.scrollHeight }
+function clearMessages() {
+  const m = document.getElementById('messages')
+  m.innerHTML = `<div id="empty-state" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px;">
+    <div style="text-align:center;"><div style="font-size:48px;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(99,102,241,.4))">✍️</div>
+    <div id="empty-title" style="font-size:.95rem;color:#64748b;font-weight:500;">Upload a document to get started</div>
+    <div style="font-size:.75rem;color:#334155;margin-top:6px;">Proxy-Pointer · LlamaParse · Groq Llama 3.3 70B</div></div>
+    <div id="chips" style="display:none;"></div></div>`
+}
+
+function appendUser(text) {
+  const m = document.getElementById('messages')
+  const d = document.createElement('div')
+  d.className = 'fade-up'
+  d.style.cssText = 'display:flex;justify-content:flex-end;'
+  d.innerHTML = `<div class="bubble-user" style="max-width:75%;padding:10px 16px;font-size:.875rem;color:#fff;line-height:1.55;box-shadow:0 4px 20px rgba(99,102,241,.25);">${esc(text)}</div>`
+  m.appendChild(d)
+  scrollBottom()
+}
+
+function appendTyping() {
+  const m = document.getElementById('messages')
+  const d = document.createElement('div')
+  d.className = 'fade-up'
+  d.style.cssText = 'display:flex;gap:12px;align-items:flex-start;'
+  d.innerHTML = `
+    <div style="width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;box-shadow:0 0 14px rgba(99,102,241,.4)">✍️</div>
+    <div class="bubble-ai" style="padding:12px 16px;display:flex;align-items:center;gap:5px;">
+      <span class="dot" style="animation-delay:0ms"></span>
+      <span class="dot" style="animation-delay:150ms"></span>
+      <span class="dot" style="animation-delay:300ms"></span>
+    </div>`
+  m.appendChild(d)
+  scrollBottom()
+  return d
+}
+
+function appendAssistant(text, sources) {
+  const m  = document.getElementById('messages')
+  const d  = document.createElement('div')
+  d.className = 'fade-up'
+  d.style.cssText = 'display:flex;gap:12px;align-items:flex-start;'
+
+  const srcHtml = sources?.length ? buildSources(sources) : ''
+
+  d.innerHTML = `
+    <div style="width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:2px;box-shadow:0 0 14px rgba(99,102,241,.4)">✍️</div>
+    <div style="flex:1;min-width:0;">
+      <div class="bubble-ai md" style="padding:14px 18px;font-size:.875rem;"></div>
+      ${srcHtml}
+    </div>`
+
+  m.appendChild(d)
+  const bubble = d.querySelector('.bubble-ai.md')
+  bubble.innerHTML = renderMd(text)
+  renderKatex(bubble)
+
+  // source toggle
+  const tog = d.querySelector('.src-toggle')
+  const srcBody = d.querySelector('.src-body')
+  if (tog && srcBody) {
+    tog.onclick = () => {
+      const open = srcBody.style.display !== 'none'
+      srcBody.style.display = open ? 'none' : 'block'
+      tog.querySelector('.tog-icon').textContent = open ? '▸' : '▾'
+    }
+    // expand source images lazily
+    d.querySelectorAll('.src-img').forEach(img => {
+      img.src = img.dataset.src
+    })
+  }
+
+  scrollBottom()
+}
+
+function buildSources(sources) {
+  const levelColor = { '1':'#6366f1','2':'#10b981','3':'#f59e0b' }
+  const cards = sources.map((s,i) => {
+    const color = levelColor[String(s.level||'1')] || '#6366f1'
+    const rank  = ['#1','#2','#3','#4','#5'][i] || `#${i+1}`
+    const content = buildSourceContent(s.full_section || '')
+    return `
+      <div style="border-left:2px solid ${color};border-radius:0 10px 10px 0;background:rgba(15,23,42,.6);margin-bottom:6px;overflow:hidden;">
+        <div class="src-row" onclick="toggleSource(this)" style="display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;transition:background .15s;" onmouseover="this.style.background='rgba(255,255,255,.03)'" onmouseout="this.style.background='transparent'">
+          <span style="color:${color};font-size:10px;">📍</span>
+          <span style="flex:1;font-size:.72rem;font-family:monospace;color:${color};opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.breadcrumb)}</span>
+          <span style="font-size:.65rem;background:${color}22;color:${color};padding:2px 7px;border-radius:99px;flex-shrink:0;">${rank}</span>
+          <span class="tog-icon" style="font-size:9px;color:#475569;flex-shrink:0;">▸</span>
+        </div>
+        <div class="src-content" style="display:none;padding:10px 14px;border-top:1px solid rgba(255,255,255,.05);">
+          <div class="md" style="font-size:.78rem;">${content}</div>
+        </div>
+      </div>`
+  }).join('')
+
+  const hasImgs = sources.some(s => /!\[/.test(s.full_section||''))
+  return `
+    <div style="margin-top:8px;">
+      <div class="src-toggle" onclick="toggleAllSources(this)" style="display:flex;align-items:center;gap:5px;font-size:.72rem;color:#475569;cursor:pointer;padding:2px 4px;width:fit-content;transition:color .15s;" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='#475569'">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>${sources.length} source${sources.length>1?'s':''}</span>
+        ${hasImgs ? '<span style="color:#f59e0b;margin-left:4px;">· has diagrams</span>' : ''}
+        <span class="tog-icon" style="font-size:9px;">▸</span>
+      </div>
+      <div class="src-body" style="display:none;margin-top:8px;">${cards}</div>
+    </div>`
+}
+
+function buildSourceContent(text) {
+  const IMG = /!\[([^\]]*)\]\(([^)]+)\)/g
+  let result = '', last = 0, m
+  const escaped = text
+  while ((m = IMG.exec(text)) !== null) {
+    if (m.index > last) result += renderMd(text.slice(last, m.index))
+    result += `<div style="margin:8px 0;">
+      <img data-src="/api/snippet/${m[2]}" alt="${esc(m[1])}"
+        style="max-width:420px;width:100%;border-radius:10px;border:1px solid #1e293b;opacity:0;transition:opacity .4s;display:block;"
+        onload="this.style.opacity=1" onerror="this.parentElement.style.display='none'" />
+      <div style="font-size:.65rem;color:#475569;margin-top:4px;font-family:monospace;">${esc(m[1])}</div>
+    </div>`
+    last = m.index + m[0].length
+  }
+  if (last < text.length) result += renderMd(text.slice(last))
+  return result
+}
+
+function toggleSource(row) {
+  const content = row.nextElementSibling
+  const icon    = row.querySelector('.tog-icon')
+  const open    = content.style.display !== 'none'
+  content.style.display = open ? 'none' : 'block'
+  icon.textContent = open ? '▸' : '▾'
+  if (!open) {
+    content.querySelectorAll('img[data-src]').forEach(img => {
+      img.src = img.dataset.src
+    })
+    content.querySelectorAll('.md').forEach(renderKatex)
+  }
+}
+
+function toggleAllSources(btn) {
+  const body = btn.nextElementSibling
+  const icon = btn.querySelector('.tog-icon')
+  const open = body.style.display !== 'none'
+  body.style.display = open ? 'none' : 'block'
+  icon.textContent   = open ? '▸' : '▾'
+  if (!open) {
+    body.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src })
+  }
+}
+
+// ── Helpers ─────────────────────────────────────────────────────────────────
+function renderMd(text) {
+  if (!text?.trim()) return ''
+  // convert \[ \] and \( \) to $$ and $ for KaTeX
+  text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_,m)=>`$$${m}$$`)
+             .replace(/\\\(([\s\S]*?)\\\)/g, (_,m)=>`$${m}$`)
+  return marked.parse(text)
+}
+
+function renderKatex(el) {
+  if (window.renderMathInElement) {
+    try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }) } catch(e) {}
+  }
+}
+
+function esc(s) {
+  if (!s) return ''
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+}
+</script>
+</body>
+</html>

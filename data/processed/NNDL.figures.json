@@ -1,0 +1,578 @@
+[
+  {
+    "page": 1,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.753,
+    "caption": "Abstract illustration combining neural networks and deep learning concepts with artistic lines and shapes.",
+    "rel": "images/NNDL/page_1_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 2,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.869,
+    "caption": "Figure on page 2",
+    "rel": "images/NNDL/page_2_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 3,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.866,
+    "caption": "Figure on page 3",
+    "rel": "images/NNDL/page_3_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 4,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.894,
+    "caption": "Figure on page 4",
+    "rel": "images/NNDL/page_4_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 5,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.896,
+    "caption": "Figure on page 5",
+    "rel": "images/NNDL/page_5_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 6,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.895,
+    "caption": "Figure on page 6",
+    "rel": "images/NNDL/page_6_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 7,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.933,
+    "caption": "Figure on page 7",
+    "rel": "images/NNDL/page_7_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 8,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.764,
+    "caption": "Figure on page 8",
+    "rel": "images/NNDL/page_8_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 9,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.842,
+    "caption": "Figure on page 9 under 'AI and neural networks'",
+    "rel": "images/NNDL/page_9_picture_1.jpg",
+    "heading": "## AI and neural networks"
+  },
+  {
+    "page": 10,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.583,
+    "caption": "Table on page 10",
+    "rel": "images/NNDL/page_10_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 11,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.829,
+    "caption": "Figure on page 11",
+    "rel": "images/NNDL/page_11_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 12,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.939,
+    "caption": "Figure on page 12",
+    "rel": "images/NNDL/page_12_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 13,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.898,
+    "caption": "Figure on page 13",
+    "rel": "images/NNDL/page_13_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 14,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.926,
+    "caption": "Figure on page 14",
+    "rel": "images/NNDL/page_14_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 15,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.853,
+    "caption": "Figure on page 15",
+    "rel": "images/NNDL/page_15_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 16,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.767,
+    "caption": "Figure on page 16 under '2 forms of Hebbian learning:-'",
+    "rel": "images/NNDL/page_16_picture_1.jpg",
+    "heading": "## 2 forms of Hebbian learning:-"
+  },
+  {
+    "page": 17,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.896,
+    "caption": "Figure on page 17",
+    "rel": "images/NNDL/page_17_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 18,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.933,
+    "caption": "Figure on page 18",
+    "rel": "images/NNDL/page_18_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 19,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.902,
+    "caption": "Figure on page 19 under 'Boltzmann Learning'",
+    "rel": "images/NNDL/page_19_picture_1.jpg",
+    "heading": "# Boltzmann Learning"
+  },
+  {
+    "page": 20,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.898,
+    "caption": "Figure on page 20",
+    "rel": "images/NNDL/page_20_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 21,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.571,
+    "caption": "Figure on page 21",
+    "rel": "images/NNDL/page_21_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 21,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.559,
+    "caption": "Table on page 21",
+    "rel": "images/NNDL/page_21_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 22,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.863,
+    "caption": "Figure on page 22",
+    "rel": "images/NNDL/page_22_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 23,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.87,
+    "caption": "Figure on page 23",
+    "rel": "images/NNDL/page_23_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 24,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.611,
+    "caption": "Table on page 24 under '<u>Unsupervised Learning</u>'",
+    "rel": "images/NNDL/page_24_table_1.jpg",
+    "heading": "## <u>Unsupervised Learning</u>"
+  },
+  {
+    "page": 25,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.828,
+    "caption": "Figure on page 25 under '<u>Pattern Association.</u>'",
+    "rel": "images/NNDL/page_25_picture_1.jpg",
+    "heading": "## <u>Pattern Association.</u>"
+  },
+  {
+    "page": 26,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.858,
+    "caption": "Figure on page 26",
+    "rel": "images/NNDL/page_26_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 27,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.877,
+    "caption": "Figure on page 27",
+    "rel": "images/NNDL/page_27_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 28,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.821,
+    "caption": "Figure on page 28",
+    "rel": "images/NNDL/page_28_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 29,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.897,
+    "caption": "Figure on page 29",
+    "rel": "images/NNDL/page_29_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 30,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.742,
+    "caption": "Figure on page 30",
+    "rel": "images/NNDL/page_30_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 31,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.744,
+    "caption": "Table on page 31",
+    "rel": "images/NNDL/page_31_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 32,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.844,
+    "caption": "Figure on page 32",
+    "rel": "images/NNDL/page_32_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 33,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.912,
+    "caption": "Figure on page 33",
+    "rel": "images/NNDL/page_33_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 34,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.522,
+    "caption": "Table on page 34",
+    "rel": "images/NNDL/page_34_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 35,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.857,
+    "caption": "Figure on page 35",
+    "rel": "images/NNDL/page_35_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 36,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.856,
+    "caption": "Figure on page 36",
+    "rel": "images/NNDL/page_36_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 37,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.817,
+    "caption": "Figure on page 37",
+    "rel": "images/NNDL/page_37_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 38,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.901,
+    "caption": "Figure on page 38",
+    "rel": "images/NNDL/page_38_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 39,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.859,
+    "caption": "Figure on page 39 under '3 Strategies:'",
+    "rel": "images/NNDL/page_39_picture_1.jpg",
+    "heading": "## 3 Strategies:"
+  },
+  {
+    "page": 40,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.819,
+    "caption": "Figure on page 40",
+    "rel": "images/NNDL/page_40_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 41,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.719,
+    "caption": "Figure on page 41",
+    "rel": "images/NNDL/page_41_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 42,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.783,
+    "caption": "Figure on page 42",
+    "rel": "images/NNDL/page_42_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 43,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.908,
+    "caption": "Figure on page 43",
+    "rel": "images/NNDL/page_43_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 44,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.883,
+    "caption": "Figure on page 44",
+    "rel": "images/NNDL/page_44_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 45,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.685,
+    "caption": "Table on page 45",
+    "rel": "images/NNDL/page_45_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 46,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.527,
+    "caption": "Table on page 46 under '<u>Vanishing / Exploding gradients problem</u>'",
+    "rel": "images/NNDL/page_46_table_1.jpg",
+    "heading": "## <u>Vanishing / Exploding gradients problem</u>"
+  },
+  {
+    "page": 47,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.824,
+    "caption": "Figure on page 47 under 'Disadvantages:-'",
+    "rel": "images/NNDL/page_47_picture_1.jpg",
+    "heading": "## Disadvantages:-"
+  },
+  {
+    "page": 48,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.902,
+    "caption": "Figure on page 48",
+    "rel": "images/NNDL/page_48_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 49,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.815,
+    "caption": "Figure on page 49 under 'Momentum'",
+    "rel": "images/NNDL/page_49_picture_1.jpg",
+    "heading": "## Momentum"
+  },
+  {
+    "page": 50,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.556,
+    "caption": "Table on page 50",
+    "rel": "images/NNDL/page_50_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 51,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.871,
+    "caption": "Figure on page 51",
+    "rel": "images/NNDL/page_51_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 52,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.777,
+    "caption": "Figure on page 52",
+    "rel": "images/NNDL/page_52_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 53,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.631,
+    "caption": "Figure on page 53",
+    "rel": "images/NNDL/page_53_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 54,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.536,
+    "caption": "Table on page 54",
+    "rel": "images/NNDL/page_54_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 55,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.852,
+    "caption": "Table on page 55",
+    "rel": "images/NNDL/page_55_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 56,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.906,
+    "caption": "Figure on page 56",
+    "rel": "images/NNDL/page_56_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 57,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.876,
+    "caption": "Figure on page 57",
+    "rel": "images/NNDL/page_57_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 58,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.907,
+    "caption": "Figure on page 58",
+    "rel": "images/NNDL/page_58_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 60,
+    "kind": "table",
+    "label": "table",
+    "confidence": 0.724,
+    "caption": "Table on page 60",
+    "rel": "images/NNDL/page_60_table_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 61,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.906,
+    "caption": "Figure on page 61",
+    "rel": "images/NNDL/page_61_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 62,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.849,
+    "caption": "Figure on page 62",
+    "rel": "images/NNDL/page_62_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 63,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.861,
+    "caption": "Figure on page 63",
+    "rel": "images/NNDL/page_63_picture_1.jpg",
+    "heading": null
+  },
+  {
+    "page": 64,
+    "kind": "figure",
+    "label": "picture",
+    "confidence": 0.738,
+    "caption": "Figure on page 64",
+    "rel": "images/NNDL/page_64_picture_1.jpg",
+    "heading": null
+  }
+]

@@ -1,0 +1,10 @@
+groq
+python-dotenv
+chromadb
+sentence-transformers
+langchain-text-splitters
+Pillow
+PyMuPDF
+fastapi
+uvicorn[standard]
+python-multipart
