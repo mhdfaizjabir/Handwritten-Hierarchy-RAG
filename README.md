@@ -231,8 +231,8 @@ This saves time because the user does not need to manually search through pages 
 
 
 ## Inspiration
-```
+
 https://towardsdatascience.com/proxy-pointer-rag-solving-entity-and-relationship-sprawl-in-large-knowledge-graphs/
-```
+
 
 
