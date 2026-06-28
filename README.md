@@ -229,22 +229,10 @@ Machine Learning > Neural Networks > Activation Functions
 
 This saves time because the user does not need to manually search through pages of handwritten notes.
 
-## Demo Story
 
-People often have important knowledge trapped inside handwritten notes, scanned PDFs, and complex diagrams. Searching manually wastes time, and ordinary RAG systems often lose the structure of the document.
+## Inspiration
+```
+https://towardsdatascience.com/proxy-pointer-rag-solving-entity-and-relationship-sprawl-in-large-knowledge-graphs/
+```
 
-Handwritten Hierarchy RAG keeps that structure. It reads the document, builds a skeleton tree, adds breadcrumb context to each chunk, and retrieves answers using the full hierarchy.
 
-The result is a smarter document assistant that can answer questions from messy notes while showing exactly where the answer came from.
-
-## Future Improvements
-
-- Multi-document indexing.
-- User authentication.
-- Better diagram-to-answer grounding.
-- Persistent project workspaces.
-- Deployment-ready configuration.
-
-## Author
-
-Built by [Mohammad Faiz Jabir](https://github.com/mhdfaizjabir).
